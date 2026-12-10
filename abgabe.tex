@@ -83,7 +83,7 @@ CREATE TABLE bike_sharing_data (
 
 \section{Aufgabe 1.4 Datenhaltung}
 
-Da ich bei dem Coding drei Tabellen für die Daten kreiert habe, muss ich die CSV Datei in einer sog. Zwischentabelle(in der alle Spalten untereinander aufgelistet sind) lagern und dann seperat mit dem INSERT befehl auf Tabelle 1 und 2 aufteilen, damit die Daten überhaupt importiert werden können. Eine CSV Datei kann nicht direkt auf mehrere Tabellen aufgeteilt werden.
+Erst wurde die CSV datei so zurechtgeschnitten, dass nur die Daten für Gruppe 54 vorlagen, sodass man weniger (NOT NULL) in den Code inbringen musste. Da ich bei dem Coding drei Tabellen für die Daten kreiert habe, muss ich die CSV Datei in einer sog. Zwischentabelle(in der alle Spalten untereinander aufgelistet sind) lagern und dann seperat mit dem INSERT befehl auf Tabelle 1 und 2 aufteilen, damit die Daten überhaupt importiert werden können. Eine CSV Datei kann nicht direkt auf mehrere Tabellen aufgeteilt werden.
 Beim INSERT in die eigentlichen Tabellen muss man auf die einzelnen Messwerte mit NA achten, da diese in sqlite mit 0 übersetzt werden und das keinen Sinn machen würde, da der Wert 0 nicht das gleiche in diesem Kontext ist wie NOT ANSWERED.
 
 \section{Aufgabe 2.1}
