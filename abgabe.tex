@@ -37,7 +37,7 @@ Das überlegte Datenschema sieht wie folgt aus:
 -data(\underline{dataId}\#, precipitation, windspeed, minTemperature, 
 avrTemperature, maxTemperature, count)
 
--bike sharing data(\underline{DateId}\#, \underline{dataId}\#, station)
+-bike sharing data(\underline{DateId}\#, \underline{dataId}\#, station, group)
 
 hierbei ist die Unterstreichung das Zeichen für ein Primärschlüssel
 und der \# das Zeichen für ein Schlüsselattribut
@@ -73,6 +73,7 @@ CREATE TABLE bike_sharing_data (
     date_id INTEGER NOT NULL,
     data_id INTEGER NOT NULL,
     station TEXT,
+    "group" TEXT,
     
     PRIMARY KEY (date_id, data_id),
     FOREIGN KEY (date_id) REFERENCES dates(date_id),
