@@ -27,17 +27,12 @@ Was fällt auf?
 \section{Aufgabe 1.3 Datenverarbeitung}
 Berechnung von höchster mittlerer Temperatur:
 Ganze Spalte markieren in 'average temperature' und der Maximalwert {=Max} ist die höchste Mittlere Temperatur. Hierbei liegt dieser bei 83.
-<<<<<<< HEAD
 Wenn 83 nicht in Celsius in den Daten vorliegt, dann nochmal von Fahrenheit in Celsius umrechnen mit der Formel (83 - 32)*5/9
-=======
-Wenn 83 nicht in Celsius in den Daten vorliegt, dann nochmal von Fahrenheit in Celsius umrechnen mit der Formel (83− 32)*5/9
->>>>>>> 847c64246bc20f01e1880f6bb0732dad463e889c
 Das Ergebnis wäre hier 28,33.
 
 \section{Aufgabe 1.1 - 1.2 Datenhaltung}
 Das überlegte Datenschema sieht wie folgt aus:
 
-<<<<<<< HEAD
 \begin{itemize}
 \item date(\underline{DateId}\#, date, day of year, day of week, month of year)
 
@@ -49,17 +44,6 @@ Das überlegte Datenschema sieht wie folgt aus:
 hierbei ist die Unterstreichung das Zeichen für ein Primärschlüssel
 und der \# das Zeichen für ein Schlüsselattribut
 
-=======
--date(\underline{DateId}\#, date, day of year, day of week, month of year)
-
--data(\underline{dataId}\#, precipitation, windspeed, minTemperature, 
-avrTemperature, maxTemperature, count)
-
--bike sharing data(\underline{DateId}\#, \underline{dataId}\#, station, group)
-
-hierbei ist die Unterstreichung das Zeichen für ein Primärschlüssel
-und der \# das Zeichen für ein Schlüsselattribut
->>>>>>> 847c64246bc20f01e1880f6bb0732dad463e889c
 \section{Aufgabe 1.3 Datenhaltung}
 \begin{verbatim}
 PRAGMA foreign_keys = ON;
@@ -102,7 +86,6 @@ CREATE TABLE bike_sharing_data (
 
 \section{Aufgabe 1.4 Datenhaltung}
 
-<<<<<<< HEAD
 Erst wurde die CSV datei so zurechtgeschnitten, dass nur die Daten für Gruppe 54 vorlagen, sodass man weniger (NOT NULL) in den Code einbringen musste. Da ich bei dem Coding drei Tabellen für die Daten kreiert habe, muss ich die CSV Datei in einer sog. Zwischentabelle(in der alle Spalten untereinander aufgelistet sind) lagern und dann seperat mit dem INSERT befehl auf Tabelle 1 und 2 aufteilen, damit die Daten überhaupt importiert werden können. Eine CSV Datei kann nicht direkt auf mehrere Tabellen aufgeteilt werden.
 Beim INSERT in die eigentlichen Tabellen muss man auf die einzelnen Messwerte mit NA achten, da diese in sqlite mit 0 übersetzt werden und das keinen Sinn machen würde, da der Wert 0 nicht das gleiche in diesem Kontext ist wie NOT ANSWERED.
 
@@ -122,10 +105,6 @@ für ein Ergebnis in Grad Celsius muss man dieses in die Formel
 \verb |C = (F - 32) x 5/9| eintragen. 
 Dabei Erhält man das \verb |28,3333 = (83 - 32) x 5/9| als Lösung.
 
-=======
-Erst wurde die CSV datei so zurechtgeschnitten, dass nur die Daten für Gruppe 54 vorlagen, sodass man weniger (NOT NULL) in den Code inbringen musste. Da ich bei dem Coding drei Tabellen für die Daten kreiert habe, muss ich die CSV Datei in einer sog. Zwischentabelle(in der alle Spalten untereinander aufgelistet sind) lagern und dann seperat mit dem INSERT befehl auf Tabelle 1 und 2 aufteilen, damit die Daten überhaupt importiert werden können. Eine CSV Datei kann nicht direkt auf mehrere Tabellen aufgeteilt werden.
-Beim INSERT in die eigentlichen Tabellen muss man auf die einzelnen Messwerte mit NA achten, da diese in sqlite mit 0 übersetzt werden und das keinen Sinn machen würde, da der Wert 0 nicht das gleiche in diesem Kontext ist wie NOT ANSWERED.
->>>>>>> 847c64246bc20f01e1880f6bb0732dad463e889c
 
 \section{Aufgabe 2.1}
 Der Hash des Commits, mit dem abgabe.tex angelegt wurde:
