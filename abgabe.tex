@@ -8,6 +8,82 @@
 \begin{document}
 
 \maketitle
+\section{Aufgabe 1.1 Datenverarbeitung}
+Was fällt auf?
+
+-Alle Gruppen jeweils ein jahr an Messungen (365 Tage)
+
+-Windspeed, Precipitation sind beides Messungen mit Dezimalzahlen
+
+-Average/min/max temperature in ganzen Zahlen gemessen wurde
+
+-Alle Messungen erfolgen an der Park Ave and E 124 St
+
+-Daten sind chronologisch nach Datum geordnet
+
+-Datum und Station haben keine Zeilen mit NA
+
+
+\section{Aufgabe 1.3 Datenverarbeitung}
+Berechnung erfolgt durch Ermittelung des Mittelwerts von den gegebenen Daten in 'average temperature'
+Ganze Spalte markieren in 'average temperature' 
+Für Gruppe 54 kommt dann der Mittelwert 56,203 raus. Wenn die Messungen in Fahrenheit sind dann muss man hier noch (56,203-32)*5/9 berechnen um Fahrenheit in Celsius umzurechnen (ERGEBNIS = 13,44611111 = 13,47)
+
+\section{Aufgabe 1.1 - 1.2 Datenhaltung}
+Das überlegte Datenschema sieht wie folgt aussehen:
+
+-date(\underline{DateId}\#, date, day of year, day of week, month of year)
+
+-data(\underline{dataId}\#, precipitation, windspeed, minTemperature, 
+avrTemperature, maxTemperature, count)
+
+-bike sharing(\underline{DateId}\#, \underline{dataId}\#, station)
+
+hierbei ist die Unterstreichung das Zeichen für ein Primärschlüssel
+und der \# das Zeichen für ein Schlüsselattribut
+\section{Aufgabe 1.3 Datenhaltung}
+\begin{verbatim}
+PRAGMA foreign_keys = ON;
+
+-- Erste Tabelle für das Datum
+
+CREATE TABLE dates (
+    date_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    day_of_year INTEGER NOT NULL,
+    day_of_week INTEGER NOT NULL,
+    month_of_year INTEGER NOT NULL
+);
+ 
+ -- Zweite Tabelle für die Messwerte
+ 
+CREATE TABLE data (
+    data_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    precipitation REAL,
+    windspeed REAL,
+    min_temperature INTEGER,
+    average_temperature INTEGER,
+    max_temperature INTEGER,
+    count INTEGER
+);
+ 
+ -- Dritte Tabelle für die Zusammenführung
+
+CREATE TABLE bike_sharing_data (
+    date_id INTEGER NOT NULL,
+    data_id INTEGER NOT NULL,
+    station TEXT,
+    
+    PRIMARY KEY (date_id, data_id),
+    FOREIGN KEY (date_id) REFERENCES dates(date_id),
+    FOREIGN KEY (data_id) REFERENCES data(data_id)
+);
+\end{verbatim}
+
+\section{Aufgabe 1.4 Datenhaltung}
+
+Da ich bei dem Coding drei Tabellen für die Daten kreiert habe, muss ich die CSV Datei in einer sog. Zwischentabelle(in der alle Spalten untereinander augelistet sind) lagern und dann seperat mit dem INSERT befehl auf Tabelle 1 und 2 aufteilen, damit die Daten überhaupt importiert werden können. Eine CSV Datei kann nicht direkt auf mehrere Tabellen aufgeteilt werden.
+Beim INSERT in die eigentlichen Tabellen muss man auf die einzelnen Messwerte mit NA achten, da diese in sqlite mit 0 übersetzt werden und das keinen Sinn machen würde.
 
 \section{Aufgabe 2.1}
 Der Hash des Commits, mit dem abgabe.tex angelegt wurde:
