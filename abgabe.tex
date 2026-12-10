@@ -8,6 +8,103 @@
 \begin{document}
 
 \maketitle
+\section{Aufgabe 1.1 Datenverarbeitung}
+Was fällt auf?
+
+-Alle Gruppen jeweils ein jahr an Messungen (365 Tage)
+
+-Windspeed, Precipitation sind beides Messungen mit Dezimalzahlen
+
+-Average/min/max temperature in ganzen Zahlen gemessen wurde
+
+-Alle Messungen erfolgen an der Park Ave and E 124 St
+
+-Daten sind chronologisch nach Datum geordnet
+
+-Datum und Station haben keine Zeilen mit NA
+
+
+\section{Aufgabe 1.3 Datenverarbeitung}
+Berechnung von höchster mittlerer Temperatur:
+Ganze Spalte markieren in 'average temperature' und der Maximalwert {=Max} ist die höchste Mittlere Temperatur. Hierbei liegt dieser bei 83.
+Wenn 83 nicht in Celsius in den Daten vorliegt, dann nochmal von Fahrenheit in Celsius umrechnen mit der Formel (83 - 32)*5/9
+Das Ergebnis wäre hier 28,33.
+
+\section{Aufgabe 1.1 - 1.2 Datenhaltung}
+Das überlegte Datenschema sieht wie folgt aus:
+
+\begin{itemize}
+\item date(\underline{DateId}\#, date, day of year, day of week, month of year)
+
+\item data(\underline{dataId}\#, precipitation, windspeed, minTemperature, avrTemperature, maxTemperature, count)
+
+\item bike sharing data(\underline{DateId}\#, \underline{dataId}\#, station, group)
+\end{itemize}
+
+hierbei ist die Unterstreichung das Zeichen für ein Primärschlüssel
+und der \# das Zeichen für ein Schlüsselattribut
+
+\section{Aufgabe 1.3 Datenhaltung}
+\begin{verbatim}
+PRAGMA foreign_keys = ON;
+
+-- Erste Tabelle für das Datum
+
+CREATE TABLE dates (
+    date_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    day_of_year INTEGER NOT NULL,
+    day_of_week INTEGER NOT NULL,
+    month_of_year INTEGER NOT NULL
+);
+ 
+ -- Zweite Tabelle für die Messwerte
+ 
+CREATE TABLE data (
+    data_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    precipitation REAL,
+    windspeed REAL,
+    min_temperature INTEGER,
+    average_temperature INTEGER,
+    max_temperature INTEGER,
+    count INTEGER
+);
+ 
+ -- Dritte Tabelle für die Zusammenführung
+
+CREATE TABLE bike_sharing_data (
+    date_id INTEGER NOT NULL,
+    data_id INTEGER NOT NULL,
+    station TEXT,
+    "group" TEXT,
+    
+    PRIMARY KEY (date_id, data_id),
+    FOREIGN KEY (date_id) REFERENCES dates(date_id),
+    FOREIGN KEY (data_id) REFERENCES data(data_id)
+);
+\end{verbatim}
+
+\section{Aufgabe 1.4 Datenhaltung}
+
+Erst wurde die CSV datei so zurechtgeschnitten, dass nur die Daten für Gruppe 54 vorlagen, sodass man weniger (NOT NULL) in den Code einbringen musste. Da ich bei dem Coding drei Tabellen für die Daten kreiert habe, muss ich die CSV Datei in einer sog. Zwischentabelle(in der alle Spalten untereinander aufgelistet sind) lagern und dann seperat mit dem INSERT befehl auf Tabelle 1 und 2 aufteilen, damit die Daten überhaupt importiert werden können. Eine CSV Datei kann nicht direkt auf mehrere Tabellen aufgeteilt werden.
+Beim INSERT in die eigentlichen Tabellen muss man auf die einzelnen Messwerte mit NA achten, da diese in sqlite mit 0 übersetzt werden und das keinen Sinn machen würde, da der Wert 0 nicht das gleiche in diesem Kontext ist wie NOT ANSWERED.
+
+\section{Aufgabe 1.5 Datenhaltung}
+
+Abfrage aus Rohdaten
+
+\begin{itemize}
+    \item .import --csv bike\_sharing.csv rohdaten;
+    \item create view gruppe54 as select * from rohdaten where "group" = '54';
+    \item select max(average\_temperature) from gruppe54 where average\_temperature \textless\textgreater 'NA';
+\end{itemize}
+
+
+Das Ergebnis ist nun in Grad Fahrenheit angegeben,
+für ein Ergebnis in Grad Celsius muss man dieses in die Formel 
+\verb |C = (F - 32) x 5/9| eintragen. 
+Dabei Erhält man das \verb |28,3333 = (83 - 32) x 5/9| als Lösung.
+
 
 \section{Aufgabe 2.1}
 Der Hash des Commits, mit dem abgabe.tex angelegt wurde:
@@ -61,5 +158,11 @@ Eine bessere Nachricht wäre zum Beispiel:
 
 
 \section{KI Nutzung}
+\begin{itemize}
+    \item 1.3 Datenhaltung: CHATGPT: PROMPT: "Was sind wichtige Attribute für CREATE TABLE in sqlite?" 
+    \item 1.4 Datenhaltung: CHATGPT: PROMPT: "Muss man mit einer Staging-Tabelle eine CSV Datei auf mehrere Tabellen umwandeln?"
+    \item 1.5 Datenhaltung: CHATGPT: PROMPT: "gib mir einen Befehl für Latex durch den das Programm die Sonderzeichen übernimmt ohne diese zu versuchen zu erkennen"
+    \item 1.5 Datenhaltung: CHATGPT: PROMPT: "latex erkennt das \textless und das \textgreater sybol nicht"
+\end{itemize}
 
 \end{document}
